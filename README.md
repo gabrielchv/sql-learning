@@ -24,11 +24,16 @@ docker compose up -d --wait
 ./run.sh          # applies 01.sql through 04.sql
 ```
 
-Or interactively:
+Or interactively, without a host port:
 
 ```bash
 docker exec -it sql-learning mysql -u root -proot tutorialdb
 ```
+
+The container deliberately does not publish 3306 — `run.sh` uses `docker exec`,
+so nothing needs to be reachable from the host, and the stack does not collide
+with a MySQL you already run locally. Add `ports: ["3307:3306"]` to the compose
+file if you want to point a desktop client at it.
 
 Each file begins with `DROP TABLE IF EXISTS people`, so they are meant to be run
 in order and are safe to re-run — the later files discard the earlier state

@@ -5,8 +5,10 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: tutorialdb
-    ports:
-      - "3306:3306"
+    # No published port on purpose: run.sh talks to the container with
+    # `docker exec`, so there is nothing to reach from the host — and no clash
+    # with a MySQL already bound to 3306. Add `ports: ["3307:3306"]` if you want
+    # to connect with a local client.
     command: ["--local-infile=0"]
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
